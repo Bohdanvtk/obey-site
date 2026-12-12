@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obey Animus — Vice City</title>
+<meta name="claude:search" content="Fan-made promo website for the fictional Obey Animus sports car in a Vice City setting. Visitors scroll through design, interior and city photo sections with background videos and pick a paint colour in a configurator. Dark cinematic car-brand landing page.">
+<style>
+  :root{--bg:#0a0a0b;--panel:#121214;--line:#232326;--text:#f4f4f5;--muted:#8d8d95;--accent:#e4002b;--pad:6vw}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  img,video{display:block;width:100%}
+  a{color:inherit;text-decoration:none}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:22px var(--pad);transition:background .3s,padding .3s}
+  nav.solid{background:#0a0a0bee;backdrop-filter:blur(10px);padding:14px var(--pad)}
+  .logo{display:flex;align-items:center;gap:14px;font-weight:700;letter-spacing:.3em;font-size:14px}
+  .emblem{width:26px;height:26px;display:block}
+  nav ul{display:flex;gap:34px;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
+  nav ul a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;padding:15px 32px;font:600 13px/1 inherit;letter-spacing:.12em;text-transform:uppercase;border:0;cursor:pointer;transition:.25s}
+  .btn:hover{background:#ff1a44}
+  .btn.ghost{background:transparent;border:1px solid #ffffff55}
+  .btn.ghost:hover{border-color:#fff}
+
+  .eyebrow{color:var(--accent);letter-spacing:.32em;font-size:12px;text-transform:uppercase;font-weight:600;margin-bottom:18px}
+  h1,h2{font-weight:800;letter-spacing:-.025em;line-height:1}
+  h2{font-size:clamp(36px,5vw,68px);margin-bottom:22px}
+  .lead{color:var(--muted);font-size:clamp(17px,1.4vw,20px);max-width:560px}
+
+  /* hero */
+  header{position:relative;height:100svh;min-height:620px;display:flex;align-items:flex-end;padding:0 var(--pad) 14vh;overflow:hidden}
+  .bgv{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2}
+  header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#000b,#0003 60%,#0000),linear-gradient(0deg,var(--bg),#0000 40%)}
+  h1{font-size:clamp(64px,11vw,160px);margin:0 0 22px}
+  header p{max-width:480px;color:#ddd;font-size:19px;margin-bottom:36px}
+  .scroll{position:absolute;bottom:34px;left:50%;width:1px;height:50px;background:linear-gradient(#fff,#fff0);animation:s 2s infinite}
+  @keyframes s{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  section{padding:140px var(--pad)}
+
+  /* intro */
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:end}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .stat{padding:26px 0}
+  .stat b{display:block;font-size:clamp(34px,3.4vw,48px);font-weight:700;line-height:1.1}
+  .stat span{color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+  /* full-bleed */
+  .bleed{position:relative;padding:0}
+  .bleed img{height:92vh;object-fit:cover}
+  .bleed::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,#0000 45%);pointer-events:none}
+  .bleed figcaption{position:absolute;left:var(--pad);bottom:8vh;max-width:460px;z-index:1}
+  .bleed h3{font-size:clamp(30px,3.6vw,52px);line-height:1.05;font-weight:800;margin-bottom:10px}
+  .bleed p{color:#ddd}
+
+  /* design: asymmetric pair */
+  .pair{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:start}
+  .pair .tall img{aspect-ratio:4/5;object-fit:cover}
+  .pair .text{padding-top:9vw}
+  .pair .text img{margin-top:60px;aspect-ratio:16/10;object-fit:cover}
+
+  /* band with video */
+  .band{position:relative;height:90vh;min-height:540px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .band::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse,#0004,#000d 85%),linear-gradient(var(--bg),#0000 15%,#0000 85%,var(--bg))}
+  .band h2{font-size:clamp(52px,9vw,130px);margin:0}
+
+  /* interior */
+  .interior{display:grid;grid-template-columns:2fr 1fr;gap:24px;margin-top:60px}
+  .interior .big{grid-row:span 2}
+  .interior .big img{height:100%;object-fit:cover}
+  .interior > img{aspect-ratio:16/10;object-fit:cover}
+
+  /* vice city editorial */
+  .city{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:60px}
+  .city figure{overflow:hidden;cursor:zoom-in}
+  .city img{height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .city figure:hover img{transform:scale(1.04)}
+  .c1{grid-column:1/8;aspect-ratio:16/10}
+  .c2{grid-column:8/13;aspect-ratio:4/5;margin-top:120px}
+  .c3{grid-column:2/6;aspect-ratio:4/5;margin-top:-120px}
+  .c4{grid-column:6/13;aspect-ratio:16/10}
+
+  /* configurator */
+  .cfg{display:grid;grid-template-columns:1.5fr 1fr;margin-top:60px;background:var(--panel)}
+  .stage{position:relative;aspect-ratio:16/9;align-self:center;overflow:hidden;background:#000}
+  .stage img{position:absolute;inset:0;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+  .stage img.on{opacity:1}
+  .opt{padding:44px 40px;border-left:1px solid var(--line);display:flex;flex-direction:column}
+  .opt h4{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:16px}
+  .swatches{display:flex;gap:12px;flex-wrap:wrap}
+  .sw{width:42px;height:42px;border-radius:50%;cursor:pointer;border:3px solid var(--panel);box-shadow:0 0 0 1px #555;transition:.2s}
+  .sw.on{box-shadow:0 0 0 2px #fff}
+  #colName{margin:12px 0 34px;font-size:15px}
+  label.chk{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}
+  label.chk span{color:var(--muted)}
+  label.chk input{accent-color:var(--accent);margin-right:12px;transform:scale(1.15)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin:auto 0 22px;padding-top:34px}
+  .total b{font-size:38px}
+  .note{font-size:12px;color:var(--muted);margin-top:12px}
+
+  /* model line-up */
+  .models{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:50px}
+  .model{padding:30px 30px 30px 0}
+  .model+.model{padding-left:30px;border-left:1px solid var(--line)}
+  .model h4{font-size:22px;margin-bottom:4px}
+  .model .cls{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .model dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:14px}
+  .model dt{color:var(--muted)}
+  .model.me h4{color:var(--accent)}
+
+  footer{padding:60px var(--pad);border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+
+  #lb{position:fixed;inset:0;background:#000f;display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:3vw}
+  #lb img,#lb video{max-width:100%;max-height:94vh;width:auto}
+  #toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,180%);background:#fff;color:#000;padding:16px 26px;transition:.4s;z-index:60;font-weight:600}
+  #toast.show{transform:translate(-50%,0)}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1.1s,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav ul{display:none}
+    .intro,.pair,.cfg,.interior{grid-template-columns:1fr}
+    .pair .text{padding-top:0}
+    .opt{border-left:0}
+    .city{grid-template-columns:1fr}.city figure{grid-column:auto!important;margin:0!important;aspect-ratio:16/10!important}
+    .models{grid-template-columns:1fr}.model+.model{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a class="logo" href="#"><svg class="emblem" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="none" stroke="#e8e8e8" stroke-width="2"/><path d="M9 12 L16 19 L23 12" fill="none" stroke="#e4002b" stroke-width="3" stroke-linejoin="miter"/></svg>OBEY</a>
+  <ul><li><a href="#design">Дизайн</a></li><li><a href="#interior">Салон</a></li><li><a href="#city">Vice City</a></li><li><a href="#buy">Конфігуратор</a></li></ul>
+  <a class="btn" href="#buy">Замовити</a>
+</nav>
+
+<header>
+  <video class="bgv" src="media/video1.mp4" poster="media/photo2.jpg" autoplay muted loop playsinline></video>
+  <div>
+    <div class="eyebrow">Новий Obey · Vice City</div>
+    <h1>Animus</h1>
+    <p>Чотиридверний фастбек з повним приводом. Створений для міста, яке ніколи не спить.</p>
+    <a class="btn" href="#buy">Зібрати свій</a>&nbsp;&nbsp;
+    <button class="btn ghost" data-sound>▶ Ролик зі звуком</button>
+  </div>
+  <div class="scroll"></div>
+</header>
+
+<section class="intro reveal">
+  <div>
+    <div class="eyebrow">Animus</div>
+    <h2>Спокій ззовні.<br>Характер усередині.</h2>
+    <p class="lead">Плавна лінія даху, широка решітка й агресивний обвіс. Чотири місця, жодного GPS-трекера — і запас для тюнінгу у Vice Auto Customs.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>~6 с</b><span>0–100 км/год</span></div>
+    <div class="stat"><b>AWD</b><span>Повний привід</span></div>
+    <div class="stat"><b>499</b><span>Road rating</span></div>
+  </div>
+</section>
+
+<figure class="bleed reveal">
+  <img src="media/photo18.jpg" alt="Obey Animus на набережній вночі">
+  <figcaption><h3>Обличчя нічного міста</h3><p>Світлодіодна оптика, яку впізнають ще до того, як почують двигун.</p></figcaption>
+</figure>
+
+<section id="design" class="reveal">
+  <div class="pair">
+    <div class="tall"><img src="media/photo14.jpg" alt="Деталь фари"></div>
+    <div class="text">
+      <div class="eyebrow">Дизайн</div>
+      <h2>Кожна лінія — на своєму місці</h2>
+      <p class="lead">Фастбек-силует, що тече від капота до спойлера. Задні ліхтарі єдиною смугою — підпис Animus.</p>
+      <img src="media/photo22.jpg" alt="Animus ззаду на заході сонця">
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <video class="bgv" src="media/video2.mp4" autoplay muted loop playsinline></video>
+  <div>
+    <div class="eyebrow">Animus Performance</div>
+    <h2>Створений<br>для швидкості</h2>
+    <br><button class="btn ghost" data-sound>▶ Дивитись зі звуком</button>
+  </div>
+</section>
+
+<section id="interior" class="reveal">
+  <div class="eyebrow">Салон</div>
+  <h2>Місце, з якого не хочеться виходити</h2>
+  <p class="lead">Коньячна шкіра, цифрова панель і вид на Ocean Drive крізь лобове скло.</p>
+  <div class="interior">
+    <div class="big"><img src="media/photo25.jpg" alt="Салон Animus"></div>
+    <img src="media/photo24.jpg" alt="Кермо та панель">
+    <img src="media/photo9.jpg" alt="Вид із салону">
+  </div>
+</section>
+
+<section id="city" class="reveal">
+  <div class="eyebrow">Vice City</div>
+  <h2>Від світанку до неону</h2>
+  <div class="city">
+    <figure class="c1"><img src="media/photo21.jpg" alt=""></figure>
+    <figure class="c2"><img src="media/photo23.jpg" alt=""></figure>
+    <figure class="c3"><img src="media/photo16.jpg" alt=""></figure>
+    <figure class="c4"><img src="media/photo8.jpg" alt=""></figure>
+  </div>
+</section>
+
+<section class="band">
+  <video class="bgv" src="media/video3.mp4" poster="media/photo6.jpg" autoplay muted loop playsinline></video>
+  <div>
+    <div class="eyebrow">Від гаража до Ocean Drive</div>
+    <h2>Вечір<br>починається тут</h2>
+    <br><button class="btn ghost" data-sound>▶ Дивитись зі звуком</button>
+  </div>
+</section>
+
+<section id="buy" class="reveal">
+  <div class="eyebrow">Конфігуратор</div>
+  <h2>Збери свій Animus</h2>
+  <div class="cfg">
+    <div class="stage">
+      <img class="on" data-c="white" src="media/photo6.jpg" alt="Animus Vice Pearl White">
+      <img data-c="silver" src="media/photo10.jpg" alt="Animus Port Gellhorn Silver">
+      <img data-c="black" src="media/color-black.jpg" alt="Animus Midnight Onyx">
+      <img data-c="blue" src="media/photo11.jpg" alt="Animus Leonida Blue">
+      <img data-c="green" src="media/color-green.jpg" alt="Animus Grassrivers Green">
+      <img data-c="red" src="media/color-red.jpg" alt="Animus Flamingo Red">
+    </div>
+    <div class="opt">
+      <h4>Колір кузова</h4>
+      <div class="swatches">
+        <div class="sw on" data-c="white" data-n="Vice Pearl White" style="background:#f1f1f1"></div>
+        <div class="sw" data-c="silver" data-n="Port Gellhorn Silver" style="background:linear-gradient(135deg,#d9dadc,#8c8f94)"></div>
+        <div class="sw" data-c="black" data-n="Midnight Onyx" style="background:linear-gradient(135deg,#3a3a3c,#0b0b0c)"></div>
+        <div class="sw" data-c="blue" data-n="Leonida Blue" style="background:linear-gradient(135deg,#2c4a9a,#121e48)"></div>
+        <div class="sw" data-c="green" data-n="Grassrivers Green" style="background:linear-gradient(135deg,#2f6b4a,#0f2a1d)"></div>
+        <div class="sw" data-c="red" data-n="Flamingo Red" style="background:linear-gradient(135deg,#c0182a,#5a0810)"></div>
+      </div>
+      <div id="colName">Vice Pearl White</div>
+      <h4>Пакети</h4>
+      <label class="chk"><div><input type="checkbox" data-p="2500">Anti-Chrome / Blackout</div><span>+$2 500</span></label>
+      <label class="chk"><div><input type="checkbox" data-p="1800">Карбоновий сплітер</div><span>+$1 800</span></label>
+      <label class="chk"><div><input type="checkbox" data-p="4200">Stage 2 · Vice Auto Customs</div><span>+$4 200</span></label>
+      <label class="chk"><div><input type="checkbox" data-p="1500">Тоновані вікна</div><span>+$1 500</span></label>
+      <div class="total"><span>Разом</span><b id="total">$8 650</b></div>
+      <button class="btn" id="order" style="justify-content:center">Оформити замовлення</button>
+      <div class="note">Базова ціна — реєстрація в гаражі. Ціни пакетів умовні.</div>
+    </div>
+  </div>
+
+  <div class="models">
+    <div class="model me"><h4>Animus</h4><div class="cls">Седан-фастбек · AWD · 4 місця</div>
+      <dl><dt>Швидкість</dt><dd>4.6</dd><dt>Розгін</dt><dd>5.6</dd><dt>Рейтинг</dt><dd>499</dd><dt>Реєстрація</dt><dd>~$8 650</dd></dl></div>
+    <div class="model"><h4>Tailgater S</h4><div class="cls">Компактний седан · RWD · 4 місця</div>
+      <dl><dt>Швидкість</dt><dd>4.8</dd><dt>Розгін</dt><dd>5.9</dd><dt>Рейтинг</dt><dd>516</dd><dt>Реєстрація</dt><dd>~$7 650</dd></dl></div>
+    <div class="model"><h4>8F Drafter</h4><div class="cls">Купе · 2 місця</div>
+      <dl><dt>Швидкість</dt><dd>5.3</dd><dt>Розгін</dt><dd>6.6</dd><dt>Рейтинг</dt><dd>576</dd><dt>Реєстрація</dt><dd>~$18 650</dd></dl></div>
+  </div>
+</section>
+
+<footer>
+  <span>OBEY · Vice City Dealership</span>
+  <span>Фан-сайт за мотивами GTA 6. Obey і Animus належать Rockstar Games. Фото й відео згенеровані Gemini. Кнопка «Оформити» нічого не оплачує.</span>
+</footer>
+
+<div id="lb"></div>
+<div id="toast"></div>
+
+<script>
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  addEventListener('scroll', () => $('#nav').classList.toggle('solid', scrollY > 60));
+
+  // lightbox: photos and videos with sound
+  const lb = $('#lb');
+  const open = html => { lb.innerHTML = html; lb.style.display = 'flex'; };
+  lb.onclick = e => { if (e.target === lb || e.target.tagName === 'IMG') { lb.style.display = 'none'; lb.innerHTML = ''; } };
+  $$('.city img, .interior img, .pair img').forEach(i => i.onclick = () => open(`<img src="${i.src}">`));
+  // sound buttons: unmute the background video in place (no player)
+  $$('[data-sound]').forEach(b => {
+    b.dataset.l = b.textContent;
+    const v = $('.bgv', b.closest('header, section'));
+    b.onclick = () => {
+      const on = v.muted;
+      $$('.bgv').forEach(x => x.muted = true);
+      $$('[data-sound]').forEach(x => x.textContent = x.dataset.l);
+      if (on) { v.muted = false; v.currentTime = 0; v.play(); b.textContent = '🔇 Вимкнути звук'; }
+    };
+  });
+
+  // configurator: a real photo per colour, crossfade
+  const BASE = 8650, fmt = n => '$' + n.toLocaleString('uk-UA').replace(/\s/g, ' ');
+  $$('.sw').forEach(s => s.onclick = () => {
+    $$('.sw').forEach(x => x.classList.toggle('on', x === s));
+    $$('.stage img').forEach(i => i.classList.toggle('on', i.dataset.c === s.dataset.c));
+    $('#colName').textContent = s.dataset.n;
+  });
+  const recalc = () => { let t = BASE; $$('[data-p]:checked').forEach(c => t += +c.dataset.p); $('#total').textContent = fmt(t); return t; };
+  $$('[data-p]').forEach(c => c.onchange = recalc);
+  $('#order').onclick = () => {
+    const t = $('#toast');
+    t.textContent = `Animus ${$('.sw.on').dataset.n} за ${fmt(recalc())} заброньовано — забери у Vice Auto Customs`;
+    t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3500);
+  };
+
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('in')), {threshold: .1});
+  $$('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
