@@ -128,6 +128,42 @@
     .city{grid-template-columns:1fr}.city figure{grid-column:auto!important;margin:0!important;aspect-ratio:16/10!important}
     .models{grid-template-columns:1fr}.model+.model{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   }
+@media(max-width:600px){
+    :root{--pad:20px}
+    nav{padding:14px var(--pad)}nav.solid{padding:10px var(--pad)}
+    nav .btn{padding:11px 18px;font-size:12px}
+    .logo{gap:10px;letter-spacing:.24em}
+    header{min-height:560px;padding-bottom:90px}
+    header::after{background:linear-gradient(0deg,var(--bg) 8%,#000a 45%,#0004)}
+    h1{font-size:clamp(52px,17vw,76px);margin-bottom:14px}
+    header p{font-size:16px;margin-bottom:24px}
+    header .btn{width:100%;justify-content:center;margin-bottom:10px}
+    .scroll{display:none}
+    section{padding:72px var(--pad)}
+    h2{font-size:clamp(30px,9vw,40px)}
+    .lead{font-size:16px}
+    .intro{gap:36px}
+    .stat{padding:18px 0}.stat b{font-size:26px}.stat span{font-size:10px;letter-spacing:.08em}
+    .bleed img{height:70svh}
+    .bleed figcaption{right:var(--pad);bottom:28px}
+    .bleed h3{font-size:26px}
+    .pair .text img{margin-top:30px}
+    .band{height:70svh;min-height:420px;padding:40px var(--pad)}
+    .band h2{font-size:clamp(40px,13vw,60px)}
+    .band .btn{margin-top:16px}
+    .interior,.city{margin-top:36px;gap:14px}
+    .interior .big{grid-row:auto}.interior .big img{aspect-ratio:4/3}
+    .city figure:hover img{transform:none}
+    .cfg{margin-top:36px}
+    .opt{padding:26px 20px}
+    .sw{width:46px;height:46px}
+    label.chk{font-size:14px;gap:10px}label.chk span{flex:none}
+    .total b{font-size:30px}
+    #order{width:100%}
+    .model{padding:22px 0}
+    footer{padding:36px var(--pad);flex-direction:column;gap:12px}
+    #toast{width:calc(100% - 40px);text-align:center}
+  }
 </style>
 </head>
 <body>
